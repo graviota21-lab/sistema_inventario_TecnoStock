@@ -24,6 +24,7 @@ foreach ($mensajes as $clave => $texto) {
 $q = get_texto('q');
 $categoriaFiltro = filter_input(INPUT_GET, 'categoria', FILTER_VALIDATE_INT);
 $mostrarInactivos = isset($_GET['inactivos']);
+$soloStockBajo = isset($_GET['stock_bajo']);
 
 $categorias = $pdo
     ->query('SELECT id_categoria, nombre FROM categorias WHERE estado = 1 ORDER BY nombre')
@@ -39,6 +40,9 @@ $parametros = [];
 
 if (!$mostrarInactivos) {
     $condiciones[] = 'p.estado = 1';
+}
+if ($soloStockBajo) {
+    $condiciones[] = 'p.stock_actual < p.stock_minimo';
 }
 if ($q !== '') {
     // Se escapan % y _ para que se busquen como texto normal
@@ -106,6 +110,11 @@ require_once __DIR__ . '/../includes/header.php';
                        name="inactivos" value="1" <?= $mostrarInactivos ? 'checked' : '' ?>>
                 <label class="form-check-label" for="inactivos">Ver inactivos</label>
             </div>
+            <div class="form-check">
+    <input class="form-check-input" type="checkbox" id="stock_bajo"
+           name="stock_bajo" value="1" <?= $soloStockBajo ? 'checked' : '' ?>>
+    <label class="form-check-label" for="stock_bajo">Solo stock bajo</label>
+</div>
         </div>
         <div class="col-md-2 d-flex gap-2">
             <button type="submit" class="btn btn-primary">Buscar</button>

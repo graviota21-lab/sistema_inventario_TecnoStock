@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // FOR UPDATE bloquea la fila hasta terminar la transacción
             $sentencia = $pdo->prepare(
-                'SELECT stock_actual, estado
+                'SELECT stock_actual, stock_minimo, estado
                  FROM productos
                  WHERE id_producto = :id
                  FOR UPDATE'
@@ -97,8 +97,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $actualizar->execute([':stock' => $nuevoStock, ':id' => $productoId]);
 
                     $pdo->commit();
-                    header('Location: movimientos.php?registrado=1');
-                    exit;
+$bajo = $nuevoStock < (int) $producto['stock_minimo'];
+header('Location: movimientos.php?registrado=1' . ($bajo ? '&bajo=1' : ''));
+exit;
                 }
             }
         } catch (PDOException $e) {
@@ -135,6 +136,12 @@ require_once __DIR__ . '/../includes/header.php';
 
 <?php if (isset($_GET['registrado'])): ?>
     <div class="alert alert-success">Movimiento registrado y stock actualizado.</div>
+<?php endif; ?>
+<?php if (isset($_GET['bajo'])): ?>
+    <div class="alert alert-warning">
+        <strong>Atención:</strong> el producto quedó con stock por debajo de su mínimo.
+        Considere registrar una entrada.
+    </div>
 <?php endif; ?>
 
 <?php if ($errores): ?>
