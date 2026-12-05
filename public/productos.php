@@ -6,6 +6,20 @@ requerir_login();
 
 $titulo = 'Productos';
 
+$mensajes = [
+    'creado' => 'Producto guardado correctamente.',
+    'editado' => 'Producto actualizado correctamente.',
+    'desactivado' => 'Producto desactivado. Ya no aparece en el listado de activos.',
+    'reactivado' => 'Producto reactivado.',
+];
+$aviso = '';
+foreach ($mensajes as $clave => $texto) {
+    if (isset($_GET[$clave])) {
+        $aviso = $texto;
+        break;
+    }
+}
+
 // Criterios de búsqueda
 $q = get_texto('q');
 $categoriaFiltro = filter_input(INPUT_GET, 'categoria', FILTER_VALIDATE_INT);
@@ -60,8 +74,8 @@ require_once __DIR__ . '/../includes/header.php';
     <a href="producto_nuevo.php" class="btn btn-primary">Registrar producto</a>
 </div>
 
-<?php if (isset($_GET['creado'])): ?>
-    <div class="alert alert-success">Producto guardado correctamente.</div>
+<?php if ($aviso !== ''): ?>
+    <div class="alert alert-success"><?= e($aviso) ?></div>
 <?php endif; ?>
 <?php if ($error !== ''): ?>
     <div class="alert alert-danger"><?= e($error) ?></div>
@@ -112,12 +126,13 @@ require_once __DIR__ . '/../includes/header.php';
                 <th class="text-end">Precio</th>
                 <th class="text-end">Stock</th>
                 <th>Estado</th>
+                <th class="text-end">Acciones</th>
             </tr>
         </thead>
         <tbody>
             <?php if (!$productos): ?>
                 <tr>
-                    <td colspan="6" class="text-center text-secondary py-4">
+                    <td colspan="7" class="text-center text-secondary py-4">
                         No se encontraron productos.
                     </td>
                 </tr>
@@ -137,7 +152,22 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php else: ?>
                             <span class="badge text-bg-success">Disponible</span>
                         <?php endif; ?>
+                    
                     </td>
+                    <td class="text-end text-nowrap">
+    <?php $activo = (int) $producto['estado'] === 1; ?>
+    <a href="producto_editar.php?id=<?= (int) $producto['id_producto'] ?>"
+       class="btn btn-sm btn-outline-primary">Editar</a>
+    <form action="producto_estado.php" method="post" class="d-inline"
+          onsubmit="return confirm('<?= $activo ? '¿Desactivar este producto?' : '¿Reactivar este producto?' ?>');">
+        <input type="hidden" name="id" value="<?= (int) $producto['id_producto'] ?>">
+        <input type="hidden" name="accion" value="<?= $activo ? 'desactivar' : 'reactivar' ?>">
+        <button type="submit"
+                class="btn btn-sm <?= $activo ? 'btn-outline-danger' : 'btn-outline-success' ?>">
+            <?= $activo ? 'Desactivar' : 'Reactivar' ?>
+        </button>
+    </form>
+</td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
