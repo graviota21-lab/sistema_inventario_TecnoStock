@@ -17,3 +17,4 @@ require_once __DIR__ . '/../includes/header.php';
     Productos activos en el catálogo: <strong><?= $total ?></strong>
 </p>
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<a href="producto_nuevo.php" class="btn btn-primary">Registrar producto</a>
