@@ -109,12 +109,12 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         <?php endif; ?>
 
-        <form action="producto_nuevo.php" method="post">
+        <form action="producto_nuevo.php" method="post" data-validar>
             <div class="row g-3">
                 <div class="col-md-4">
                     <label for="codigo" class="form-label">Código</label>
                     <input type="text" class="form-control" id="codigo" name="codigo"
-                           maxlength="20" pattern="[A-Za-z0-9\-]+" placeholder="TEC-001"
+                           maxlength="20" pattern="[A-Za-z0-9\-]+" data-mensaje="Use solo letras, números y guiones." placeholder="TEC-001"
                            required value="<?= e($datos['codigo']) ?>">
                 </div>
                 <div class="col-md-8">

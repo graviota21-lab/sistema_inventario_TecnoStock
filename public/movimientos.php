@@ -158,14 +158,14 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="card shadow-sm mb-4">
     <div class="card-body p-4">
         <h2 class="h5 mb-3">Registrar entrada o salida</h2>
-        <form action="movimientos.php" method="post">
+        <form action="movimientos.php" method="post" data-validar>
             <div class="row g-3">
                 <div class="col-md-6">
                     <label for="producto_id" class="form-label">Producto</label>
                     <select class="form-select" id="producto_id" name="producto_id" required>
                         <option value="">Seleccione...</option>
                         <?php foreach ($productos as $producto): ?>
-                            <option value="<?= (int) $producto['id_producto'] ?>"
+                            <option value="<?= (int) $producto['id_producto'] ?>" data-stock="<?= (int) $producto['stock_actual'] ?>"
                                 <?= (string) $producto['id_producto'] === $datos['producto_id'] ? 'selected' : '' ?>>
                                 <?= e($producto['codigo'] . ' · ' . $producto['nombre']
                                     . ' (stock: ' . (int) $producto['stock_actual'] . ')') ?>

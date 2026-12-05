@@ -123,7 +123,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         <?php endif; ?>
 
-        <form action="producto_editar.php?id=<?= (int) $producto['id_producto'] ?>" method="post">
+        <form action="producto_editar.php?id=<?= (int) $producto['id_producto'] ?>" method="post" data-validar>
             <div class="row g-3">
                 <div class="col-md-4">
                     <label for="codigo" class="form-label">Código</label>

@@ -16,3 +16,4 @@ de inventario de TecnoStock.
 - [x] Paso 7: edición y desactivación de productos (producto_editar.php, producto_estado.php)
 - [x] Paso 8: entradas y salidas de existencias con transacción (movimientos.php)
 - [x] Paso 9: alertas de stock bajo (panel, listado y movimientos)
+- [x] Paso 10: validaciones JavaScript, manejo de errores y plan de pruebas (docs/plan_de_pruebas.md)
