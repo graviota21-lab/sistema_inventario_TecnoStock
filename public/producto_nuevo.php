@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':stock_minimo' => $stockMinimo,
                 ':id_categoria' => $categoriaId,
             ]);
-            header('Location: producto_nuevo.php?creado=1');
+            header('Location: productos.php?creado=1');
             exit;
         } catch (PDOException $e) {
             if ((int) ($e->errorInfo[1] ?? 0) === 1062) {
@@ -98,11 +98,6 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="card shadow-sm mx-auto" style="max-width: 760px;">
     <div class="card-body p-4">
         <h1 class="h3 mb-3">Registrar producto</h1>
-
-        <?php if (isset($_GET['creado'])): ?>
-            <div class="alert alert-success">Producto guardado correctamente.</div>
-        <?php endif; ?>
-
         <?php if ($errores): ?>
             <div class="alert alert-danger">
                 <strong>Revise los datos:</strong>

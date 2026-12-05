@@ -12,3 +12,4 @@ de inventario de TecnoStock.
 - [x] Paso 3: conexión PDO y archivos comunes (config/, includes/)
 - [x] Paso 4: inicio de sesión con sesiones PHP (login.php, logout.php, auth.php)
 - [x] Paso 5: registro de productos con validación en servidor (producto_nuevo.php)
+- [x] Paso 6: listado de productos con búsqueda y filtros (productos.php)
