@@ -1,0 +1,10 @@
+# Credenciales reales 
+config/conexion.php
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Archivos de prueba temporales
+probar_conexion.php

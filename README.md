@@ -1,0 +1,9 @@
+# TecnoStock - Sistema de inventario
+
+Aplicación web para gestionar el catálogo de productos y los movimientos
+de inventario de TecnoStock.
+
+**Tecnologías:** HTML5, Bootstrap 5, JavaScript, PHP 8 (PDO), MySQL, XAMPP.
+
+## Avance por pasos
+- [x] Paso 0: estructura inicial del proyecto
