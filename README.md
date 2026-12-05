@@ -7,3 +7,4 @@ de inventario de TecnoStock.
 
 ## Avance por pasos
 - [x] Paso 0: estructura inicial del proyecto
+- [x] Paso 1: análisis y requerimientos (docs/requisitos.md)
