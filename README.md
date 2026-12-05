@@ -10,3 +10,4 @@ de inventario de TecnoStock.
 - [x] Paso 1: análisis y requerimientos (docs/requisitos.md)
 - [x] Paso 2: modelo de datos y script SQL (sql/base_datos.sql)
 - [x] Paso 3: conexión PDO y archivos comunes (config/, includes/)
+- [x] Paso 4: inicio de sesión con sesiones PHP (login.php, logout.php, auth.php)

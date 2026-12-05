@@ -15,7 +15,13 @@ $titulo = $titulo ?? 'TecnoStock';
 <body class="bg-light">
 <nav class="navbar navbar-dark bg-dark">
     <div class="container">
-        <span class="navbar-brand mb-0 h1">TecnoStock</span>
+        <a class="navbar-brand" href="index.php">TecnoStock</a>
+        <?php if (isset($_SESSION['nombre'])): ?>
+            <div class="d-flex align-items-center gap-3 text-white">
+                <span><?= htmlspecialchars($_SESSION['nombre'], ENT_QUOTES, 'UTF-8') ?></span>
+                <a class="btn btn-outline-light btn-sm" href="logout.php">Salir</a>
+            </div>
+        <?php endif; ?>
     </div>
 </nav>
 <main class="container py-4">
