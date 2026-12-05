@@ -8,3 +8,4 @@ de inventario de TecnoStock.
 ## Avance por pasos
 - [x] Paso 0: estructura inicial del proyecto
 - [x] Paso 1: análisis y requerimientos (docs/requisitos.md)
+- [x] Paso 2: modelo de datos y script SQL (sql/base_datos.sql)
