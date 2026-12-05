@@ -14,3 +14,4 @@ de inventario de TecnoStock.
 - [x] Paso 5: registro de productos con validación en servidor (producto_nuevo.php)
 - [x] Paso 6: listado de productos con búsqueda y filtros (productos.php)
 - [x] Paso 7: edición y desactivación de productos (producto_editar.php, producto_estado.php)
+- [x] Paso 8: entradas y salidas de existencias con transacción (movimientos.php)
