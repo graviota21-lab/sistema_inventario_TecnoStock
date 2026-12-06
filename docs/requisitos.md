@@ -73,3 +73,23 @@ fácil de usar para una persona no técnica.
 
 ## 8. Entidades previstas
 Usuario, Categoría, Producto y Movimiento 
+
+## 9. Trazabilidad: requerimiento, implementación y prueba
+
+| Requerimiento / regla | Implementación | Pruebas |
+|---|---|---|
+| RF-01 Inicio de sesión | `login.php`, `logout.php`, `includes/auth.php` | P-01 a P-04 |
+| RF-02 Registrar productos | `producto_nuevo.php` | P-05 a P-10 |
+| RF-03 Listado | `productos.php` | P-05, P-11 |
+| RF-04 Búsqueda | `productos.php` (nombre, código, categoría) | P-11 a P-15 |
+| RF-05 Modificar producto | `producto_editar.php` | P-16, P-17 |
+| RF-06 Desactivar | `producto_estado.php` | P-18 a P-20 |
+| RF-07 Entradas y salidas | `movimientos.php` | P-21 a P-27 |
+| RF-08 Alerta de stock bajo | `index.php`, `productos.php`, `movimientos.php` | P-28 a P-31 |
+| RN-01 Código único | `UNIQUE` en la tabla y control del error 1062 | P-06 |
+| RN-02 Sin valores negativos | `CHECK` en la base, validación PHP y JavaScript | P-07, P-25 |
+| RN-03 Movimiento con usuario y fecha | Tabla `movimientos` con claves foráneas | P-26 |
+| RN-04 Salida sin stock negativo | Transacción con `FOR UPDATE` y regla en JavaScript | P-23, P-24 |
+| RN-05 Sin borrado físico | Campo `estado` y claves foráneas; no existe `DELETE` | P-18, P-20 |
+| RN-06 Stock automático | `UPDATE` dentro de la transacción del movimiento | P-21, P-22 |
+| RNF-03 a RNF-06 | PDO preparado, doble validación, `password_hash`, errores controlados | P-01, P-32 a P-34 |

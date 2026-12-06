@@ -65,3 +65,4 @@ Cada prueba tiene una captura en `docs/evidencias/P-XX.png`.
 | P-32| Validación en servidor | Consola: `document.querySelector('form[data-validar]').submit()` con datos inválidos | El servidor rechaza los datos | OK |
 | P-33| Falla de MySQL | Detener MySQL en XAMPP y abrir la página | Mensaje genérico, sin detalles técnicos | OK |
 | P-34| Método incorrecto | Abrir `producto_estado.php` por la barra de direcciones | "Método no permitido." | OK |
+| P-35| Diseño responsivo | Probar diseño web en formatos moviles, a travez de F12 | Diseño adecuado | OK |
